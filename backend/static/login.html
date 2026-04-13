@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Powered Smart Data Analyst Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+    <div id="fileWarning" class="hidden border-b border-amber-300/30 bg-amber-100 px-4 py-3 text-sm text-amber-900">
+        Open this page through the backend server for the full experience.
+    </div>
+
+    <main class="relative isolate min-h-screen overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(34,211,238,0.22),_transparent_28%),radial-gradient(circle_at_bottom_left,_rgba(14,165,233,0.16),_transparent_32%),linear-gradient(180deg,_#020617_0%,_#111827_100%)]"></div>
+        <div class="relative mx-auto grid min-h-screen max-w-7xl gap-10 px-6 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-10">
+            <section class="hidden lg:block">
+                <div class="max-w-xl">
+                    <div class="mb-6 inline-flex rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-200">
+                        Welcome back
+                    </div>
+                    <h1 class="text-5xl font-black leading-tight text-white">
+                        Sign in to continue your data analysis workflow.
+                    </h1>
+                    <p class="mt-6 text-lg leading-8 text-slate-300">
+                        Upload datasets, generate charts, read insights, and ask grounded AI questions from one clean workspace.
+                    </p>
+                </div>
+            </section>
+
+            <section class="mx-auto w-full max-w-lg rounded-[32px] border border-slate-800 bg-white/95 p-8 text-slate-900 shadow-2xl shadow-cyan-950/30 backdrop-blur">
+                <div class="mb-8">
+                    <a href="index.html" class="text-sm font-semibold text-cyan-700 hover:text-cyan-600">Back to home</a>
+                    <h2 class="mt-4 text-3xl font-black text-slate-900">Login</h2>
+                    <p class="mt-2 text-sm leading-6 text-slate-600">Use your registered account to open the analytics dashboard.</p>
+                </div>
+
+                <form id="loginForm" class="space-y-5">
+                    <div>
+                        <label for="email" class="mb-2 block text-sm font-semibold text-slate-700">Email</label>
+                        <input type="email" id="email" name="email" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20" placeholder="you@example.com" required>
+                    </div>
+                    <div>
+                        <label for="password" class="mb-2 block text-sm font-semibold text-slate-700">Password</label>
+                        <input type="password" id="password" name="password" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 py-3 font-semibold text-white transition hover:from-cyan-700 hover:to-blue-700" id="loginBtn">Login</button>
+                </form>
+
+                <div id="errorMessage" class="mt-4 hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-center text-sm text-rose-600"></div>
+                <p class="mt-6 text-center text-sm text-slate-600">Don't have an account? <a href="register.html" class="font-semibold text-cyan-700 hover:text-cyan-600">Register</a></p>
+            </section>
+        </div>
+    </main>
+    <script>
+        if (window.location.protocol === 'file:') {
+            document.getElementById('fileWarning').classList.remove('hidden');
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

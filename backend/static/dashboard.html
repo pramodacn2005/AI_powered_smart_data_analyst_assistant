@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Powered Smart Data Analyst Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900">
+    <div id="fileWarning" class="hidden border-b border-amber-300/30 bg-amber-100 px-4 py-3 text-sm text-amber-900">
+        Open this page through the backend server for the full experience.
+    </div>
+
+    <div class="min-h-screen lg:grid lg:grid-cols-[280px_1fr]">
+        <aside class="border-r border-slate-200 bg-slate-950 px-6 py-8 text-slate-200">
+            <div class="mb-10">
+                <div class="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300">AI Analyst</div>
+                <h1 class="mt-3 text-2xl font-black text-white">Smart Data Workspace</h1>
+                <p class="mt-3 text-sm leading-6 text-slate-400">Upload data, inspect charts, review insights, and ask AI questions in one place.</p>
+            </div>
+
+            <nav class="space-y-2" id="sidebarNav">
+                <button type="button" data-section-nav="dashboard-section" class="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-200 transition hover:bg-slate-900 hover:text-white">
+                    <span class="h-2.5 w-2.5 rounded-full bg-cyan-400"></span>
+                    Dashboard
+                </button>
+                <button type="button" data-section-nav="upload-section" class="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-300 transition hover:bg-slate-900 hover:text-white">
+                    <span class="h-2.5 w-2.5 rounded-full bg-blue-400"></span>
+                    Upload
+                </button>
+                <button type="button" data-section-nav="insights-section" class="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-300 transition hover:bg-slate-900 hover:text-white">
+                    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                    Insights
+                </button>
+                <button type="button" data-section-nav="charts-section" class="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-300 transition hover:bg-slate-900 hover:text-white">
+                    <span class="h-2.5 w-2.5 rounded-full bg-fuchsia-400"></span>
+                    Charts
+                </button>
+                <button type="button" data-section-nav="ai-query-section" class="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-300 transition hover:bg-slate-900 hover:text-white">
+                    <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+                    AI Query
+                </button>
+            </nav>
+        </aside>
+
+        <div class="min-w-0">
+            <header class="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
+                <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-4 lg:px-8">
+                    <div>
+                        <div class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-700">Dashboard</div>
+                        <div class="mt-1 text-2xl font-black text-slate-900">Analytics Command Center</div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700">Profile</div>
+                        <button id="logoutBtn" class="rounded-2xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800">Logout</button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="px-4 py-6 lg:px-8">
+                <section id="dashboard-section" data-page-section class="mb-6 rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                        <div>
+                            <div class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-700">Overview</div>
+                            <h2 class="mt-2 text-3xl font-black text-slate-900">Track your dataset from upload to prediction</h2>
+                            <p class="mt-3 max-w-3xl text-sm leading-7 text-slate-600">Use the sections below to upload data, inspect summaries, explore charts, and ask questions grounded in your uploaded dataset.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="upload-section" data-page-section class="mb-6 hidden rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="mb-5">
+                        <div class="text-sm font-semibold uppercase tracking-[0.25em] text-blue-700">Upload</div>
+                        <h3 class="mt-2 text-2xl font-black text-slate-900">Upload Dataset</h3>
+                    </div>
+                    <form id="uploadForm" enctype="multipart/form-data" class="space-y-4">
+                        <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4">
+                            <input type="file" id="file" name="file" accept=".csv,.xlsx"
+                                   class="block w-full text-sm text-slate-500 file:mr-4 file:rounded-full file:border-0 file:bg-cyan-50 file:px-4 file:py-2 file:font-semibold file:text-cyan-700 hover:file:bg-cyan-100">
+                        </div>
+                        <button type="submit" class="rounded-2xl bg-cyan-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-cyan-700" id="uploadBtn">Upload Dataset</button>
+                    </form>
+                    <div id="uploadMessage" class="mt-4 hidden rounded-2xl px-4 py-3 text-sm"></div>
+                </section>
+
+                <section id="insights-section" data-page-section class="mb-6 hidden rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <div class="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Summary</div>
+                            <h3 class="mt-2 text-2xl font-black text-slate-900">Dataset Summary</h3>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button id="analyzeBtn" class="rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700">Analyze Dataset</button>
+                            <button id="downloadReportBtn" class="hidden rounded-2xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-orange-600">Download Report</button>
+                        </div>
+                    </div>
+
+                    <div id="summaryCards" class="mb-6 grid hidden grid-cols-1 gap-4 md:grid-cols-3">
+                        <div class="rounded-2xl border border-cyan-100 bg-cyan-50 p-5">
+                            <div class="text-3xl font-black text-cyan-700" id="totalRows">-</div>
+                            <div class="mt-2 text-sm font-semibold text-cyan-900">Total Rows</div>
+                        </div>
+                        <div class="rounded-2xl border border-emerald-100 bg-emerald-50 p-5">
+                            <div class="text-3xl font-black text-emerald-700" id="totalColumns">-</div>
+                            <div class="mt-2 text-sm font-semibold text-emerald-900">Total Columns</div>
+                        </div>
+                        <div class="rounded-2xl border border-violet-100 bg-violet-50 p-5">
+                            <div class="text-3xl font-black text-violet-700" id="memoryUsage">-</div>
+                            <div class="mt-2 text-sm font-semibold text-violet-900">Memory Usage (MB)</div>
+                        </div>
+                    </div>
+
+                    <div id="columnInfo" class="mb-6 hidden">
+                        <h4 class="mb-3 text-lg font-bold text-slate-900">Column Information</h4>
+                        <div id="columnTags" class="mb-4 flex flex-wrap gap-2"></div>
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                            <table class="min-w-full table-auto border-collapse" id="dataTypesTable">
+                                <thead class="bg-slate-50 text-sm text-slate-700">
+                                    <tr>
+                                        <th class="border-b border-slate-200 px-4 py-3 text-left">Column Name</th>
+                                        <th class="border-b border-slate-200 px-4 py-3 text-left">Data Type</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dataTypesBody" class="text-sm text-slate-700"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="insights-section" class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                        <div id="insightsSection" class="hidden">
+                            <h4 class="mb-3 text-lg font-bold text-slate-900">Insights</h4>
+                            <div id="insightsList" class="space-y-2"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="charts-section" data-page-section class="mb-6 hidden rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="mb-5">
+                        <div class="text-sm font-semibold uppercase tracking-[0.25em] text-fuchsia-700">Charts</div>
+                        <h3 class="mt-2 text-2xl font-black text-slate-900">Charts & Visualizations</h3>
+                    </div>
+
+                    <div id="chartControls" class="mb-4 hidden rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                        <h4 class="mb-3 text-lg font-bold text-slate-900">Custom Chart</h4>
+                        <div id="chartMessage" class="mb-4 hidden rounded-xl border px-4 py-3 text-sm font-medium"></div>
+                        <div class="grid grid-cols-1 gap-4 xl:grid-cols-4">
+                            <div>
+                                <label for="chartType" class="mb-2 block text-sm font-semibold text-slate-700">Chart Type</label>
+                                <select id="chartType" class="rounded-xl border border-slate-300 px-3 py-3 w-full">
+                                    <option value="bar">Bar Chart</option>
+                                    <option value="line">Line Chart</option>
+                                    <option value="pie">Pie Chart</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="xColumn" id="xColumnLabel" class="mb-2 block text-sm font-semibold text-slate-700">X Column</label>
+                                <select id="xColumn" class="rounded-xl border border-slate-300 px-3 py-3 w-full">
+                                    <option value="">Select X Column</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="yColumn" id="yColumnLabel" class="mb-2 block text-sm font-semibold text-slate-700">Y Column</label>
+                                <select id="yColumn" class="rounded-xl border border-slate-300 px-3 py-3 w-full">
+                                    <option value="">Select Y Column</option>
+                                </select>
+                            </div>
+                            <div class="flex items-end">
+                                <button id="generateChartBtn" class="w-full rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700">
+                                    Generate Chart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="chartsContainer" class="grid grid-cols-1 gap-6 xl:grid-cols-2"></div>
+                </section>
+
+                <section id="ai-query-section" data-page-section class="hidden rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+                    <div class="mb-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+                        <div>
+                            <div class="text-sm font-semibold uppercase tracking-[0.25em] text-amber-700">AI Query</div>
+                            <h3 class="mt-2 text-2xl font-black text-slate-900">Ask questions grounded in your uploaded dataset</h3>
+                        </div>
+                        <div class="text-sm text-slate-500">Examples: who won most matches, average score, predict 2026 winner.</div>
+                    </div>
+                    <input type="text" id="queryInput" placeholder="Ask a dataset question..."
+                           class="mb-4 w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20">
+                    <button id="askBtn" class="rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:from-cyan-700 hover:to-blue-700">
+                        Ask AI
+                    </button>
+                    <div id="aiResponse" class="mt-5 hidden rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                        <div class="mb-3 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs uppercase tracking-[0.2em] text-slate-500">Answer</div>
+                                <div id="aiResponseSource" class="text-sm font-medium text-cyan-700">Dataset assistant</div>
+                            </div>
+                            <div class="text-xs text-slate-400">Based on uploaded data</div>
+                        </div>
+                        <div id="aiResponseText" class="whitespace-pre-wrap text-base leading-7 text-slate-800"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        if (window.location.protocol === 'file:') {
+            document.getElementById('fileWarning').classList.remove('hidden');
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+
