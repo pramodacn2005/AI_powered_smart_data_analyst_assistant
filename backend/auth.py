@@ -1,7 +1,9 @@
 from datetime import datetime, timedelta
 from typing import Optional
 from jose import JWTError, jwt
-from passlib.context import CryptContext
+import bcrypt
+import hashlib
+import base64
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 import os
@@ -14,11 +16,8 @@ SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-change-this-in-production"
 ALGORITHM = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 30))
 
-# Password hashing
-pwd_context = CryptContext(
-    schemes=["argon2"],
-    deprecated="auto"
-)
+# Access Token Expiry
+ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 30))
 
 # HTTP Bearer security scheme
 security = HTTPBearer()
@@ -28,29 +27,42 @@ security = HTTPBearer()
 
 def hash_password(password: str) -> str:
     """
-    Hash a password using bcrypt.
-    
-    Args:
-        password: Plain text password to hash
-        
-    Returns:
-        Hashed password string
+    Hash a password securely using bcrypt directly.
+    We pre-hash the password with SHA-256 to guarantee it never exceeds 
+    the bcrypt 72-byte limit, regardless of the original length.
     """
-    return pwd_context.hash(password)
+    pwd_bytes = password.encode('utf-8')
+    # Generate a constant-length (32-byte) SHA-256 base64 digest
+    hash_digest = base64.b64encode(hashlib.sha256(pwd_bytes).digest())
+    
+    salt = bcrypt.gensalt()
+    hashed = bcrypt.hashpw(hash_digest, salt)
+    return hashed.decode('utf-8')
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """
     Verify a plain text password against a hashed password.
-    
-    Args:
-        plain_password: Plain text password to verify
-        hashed_password: Hashed password from database
-        
-    Returns:
-        True if passwords match, False otherwise
+    Checks both the modern SHA-256 pre-hashed version and falls back 
+    to raw plain text for backward compatibility with older database entries.
     """
-    return pwd_context.verify(plain_password, hashed_password)
+    try:
+        pwd_bytes = plain_password.encode('utf-8')
+        stored_hash = hashed_password.encode('utf-8')
+        
+        # 1. Try checking the modern SHA-256 pre-hashed password
+        hash_digest = base64.b64encode(hashlib.sha256(pwd_bytes).digest())
+        if bcrypt.checkpw(hash_digest, stored_hash):
+            return True
+            
+        # 2. Fallback: try checking raw password (for old users created before this fix)
+        if len(pwd_bytes) <= 72:
+            if bcrypt.checkpw(pwd_bytes, stored_hash):
+                return True
+                
+        return False
+    except Exception:
+        return False
 
 
 # ==================== JWT Token Functions ====================
